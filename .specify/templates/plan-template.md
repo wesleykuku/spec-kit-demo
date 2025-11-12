@@ -31,7 +31,20 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+The plan MUST declare how the feature satisfies the project constitution. At a
+minimum include the following checks and links to supporting artifacts:
+
+- Code Quality: list linters/formatters, static analysis, and any style rules the
+  feature depends on; link to design notes for non-trivial logic.
+- Testing Standards: identify required unit/integration/e2e tests and where they
+  will live; include coverage targets if different from project defaults.
+- UX Consistency: for user-facing work, reference existing design tokens, UX
+  patterns, or include mockups that demonstrate adherence to patterns.
+- Performance Requirements: state measurable goals (latency, throughput, resource
+  budgets) or declare N/A if not applicable.
+
+This section should be explicit: list pass/fail criteria and link to tasks that
+implement each validation.
 
 ## Project Structure
 

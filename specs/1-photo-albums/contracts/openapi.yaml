@@ -1,0 +1,82 @@
+openapi: 3.0.3
+info:
+  title: Photo Albums (Client-Local API - conceptual)
+  version: '0.1.0'
+  description: |
+    Conceptual OpenAPI describing the client-local operations for the Photo Albums
+    application. This project is client-first and uses local SQLite via sql.js, so
+    these endpoints are conceptual for future server-backed modes.
+servers: []
+paths:
+  /albums:
+    get:
+      summary: List albums
+      responses:
+        '200':
+          description: A list of albums with metadata
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Album'
+  /albums/{albumId}/photos:
+    get:
+      summary: List photos in an album
+      parameters:
+        - in: path
+          name: albumId
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Photos in the album
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Photo'
+  /albums/reorder:
+    post:
+      summary: Persist album ordering
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                order:
+                  type: array
+                  items:
+                    type: string
+      responses:
+        '204':
+          description: Ordering persisted
+components:
+  schemas:
+    Photo:
+      type: object
+      properties:
+        id:
+          type: string
+        file_name:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+        thumbnail_url:
+          type: string
+    Album:
+      type: object
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        date_group:
+          type: string
+        cover_photo_id:
+          type: string

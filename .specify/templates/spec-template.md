@@ -65,6 +65,16 @@
 
 [Add more user stories as needed, each with an assigned priority]
 
+### Constitution Compliance (mandatory)
+
+- For each user story, explicitly state which constitution principles apply and how
+  the acceptance criteria and tests satisfy them. At minimum annotate: Code
+  Quality, Testing Standards, UX Consistency (if applicable), and Performance
+  Requirements.
+
+Example: "Applies: Testing Standards (unit + integration), UX Consistency (uses
+primary button pattern), Performance: p95 < 200ms under typical load".
+
 ### Edge Cases
 
 <!--
