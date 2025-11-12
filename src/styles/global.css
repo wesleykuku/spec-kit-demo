@@ -19,3 +19,10 @@ body{
 }
 
 .muted{ color: var(--muted); }
+
+.indexer { margin-bottom: 16px; }
+.indexer .btn { background: #111827; color: white; padding: 8px 12px; border-radius: 6px; cursor: pointer; }
+.album { display:flex; gap:12px; align-items:center; padding:8px 0; border-bottom: 1px solid #eee }
+.album .cover img { width:80px; height:80px; object-fit:cover; border-radius:6px }
+.album .meta .title { font-weight:600 }
+.album .meta .count { color:var(--muted); font-size:0.9rem }
