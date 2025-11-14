@@ -1,26 +1,34 @@
-import initSqlJs from 'sql.js/dist/sql-wasm.js';
+// src/services/db.js
+import initSqlJs from "sql.js";
 
-const STORAGE_KEY = 'photo_albums_db_v1';
+const STORAGE_KEY = "photo_albums_db_v1";
 
 let SQL = null;
 let db = null;
 
 async function init() {
   if (db) return db;
-  if (!SQL) SQL = await initSqlJs({ locateFile: file => file });
 
-  // Try to load from localStorage
+  if (!SQL) {
+    // We copied sql-wasm.wasm into /public, so serve it from a fixed path.
+    SQL = await initSqlJs({
+      locateFile: () => "/sql-wasm.wasm",
+    });
+  }
+
+  // Try to load an existing DB from localStorage
   const saved = localStorage.getItem(STORAGE_KEY);
   if (saved) {
     try {
-      const u8 = Uint8Array.from(atob(saved), c => c.charCodeAt(0));
+      const u8 = Uint8Array.from(atob(saved), (c) => c.charCodeAt(0));
       db = new SQL.Database(u8);
       return db;
     } catch (e) {
-      console.warn('Failed to load saved DB, creating new', e);
+      console.warn("Failed to load saved DB, creating new", e);
     }
   }
 
+  // Create a fresh DB
   db = new SQL.Database();
   _createSchema(db);
   persist();
@@ -62,21 +70,23 @@ function persist() {
   if (!db) return;
   try {
     const data = db.export();
-    // convert to base64
+    // convert to base64 for localStorage
     const b64 = btoa(String.fromCharCode(...data));
     localStorage.setItem(STORAGE_KEY, b64);
   } catch (e) {
-    console.error('Failed to persist DB', e);
+    console.error("Failed to persist DB", e);
   }
 }
 
+// Prepare a statement (caller should finalize/free if kept open)
 function run(sql, params = []) {
-  if (!db) throw new Error('DB not initialized');
+  if (!db) throw new Error("DB not initialized");
   return db.prepare(sql, params);
 }
 
+// Run a query and return all rows as objects
 function all(query, params = []) {
-  if (!db) throw new Error('DB not initialized');
+  if (!db) throw new Error("DB not initialized");
   const stmt = db.prepare(query);
   try {
     stmt.bind(params);
@@ -88,8 +98,9 @@ function all(query, params = []) {
   }
 }
 
+// Execute one or more SQL statements without returning rows
 function runExec(sql) {
-  if (!db) throw new Error('DB not initialized');
+  if (!db) throw new Error("DB not initialized");
   db.exec(sql);
 }
 
